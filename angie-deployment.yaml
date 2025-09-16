@@ -1,50 +1,50 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: treasure-ana
+  name: treasure-angie
   namespace: treasure-hunt
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: treasure-ana
+      app: treasure-angie
   template:
     metadata:
       labels:
-        app: treasure-ana
+        app: treasure-angie
     spec:
       containers:
         - name: web
-          image: ghcr.io/fredyunivalle/treasure-new:latest
+          image: ghcr.io/angiejoya99/treasure-new:latest
           ports:
             - containerPort: 80
           env:
             - name: TITLE
-              value: "Treasure Hunt — Fredy"
+              value: "Treasure Hunt — Angie"
             - name: STUDENT
-              value: "Fredy"
+              value: "2322609 - Angie Joya"
             - name: SALT
               value: "DS3univalle"
             - name: KEY_HASH
-              value: "e03071406de634efb44ae42fb52a19523ac5646281b91de291133e2c37106da0"
+              value: "58074ada880e1711b18a94239a01791bd958509c6860e8f7fff901fcd89b650d"
             - name: CLUE
               valueFrom:
                 secretKeyRef:
-                  name: ana-clue
+                  name: angie-clue
                   key: CLUE
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: treasure-ana
+  name: treasure-angie
   namespace: treasure-hunt
 spec:
   selector:
-    app: treasure-ana
+    app: treasure-angie
   ports:
     - name: http
       port: 80
       targetPort: 80
-      # nodePort: 31080   # (opcional) fija uno en el rango 30000–32767
+      nodePort: 31080
   type: NodePort
 
